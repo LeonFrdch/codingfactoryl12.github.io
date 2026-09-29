@@ -9,31 +9,39 @@
 	<body>
 		<main>
 			<h1>Datenschutzerklärung</h1>
-			<p class="notice"><strong>Bitte vor Veröffentlichung prüfen:</strong> Betreiberanschrift sowie Hostinganbieter und dessen Speicherfristen müssen ergänzt beziehungsweise mit der tatsächlichen Serverkonfiguration abgeglichen werden.</p>
+			<p class="notice"><strong>Bitte vor Veröffentlichung prüfen:</strong> Die Anschrift im Impressum ist eine Packstation. Prüfe, ob sie als ladungsfähige Anschrift genügt. Außerdem müssen Hostinganbieter, Serverprotokolle und deren Speicherfristen mit der tatsächlichen Konfiguration abgeglichen werden.</p>
 
 			<h2>1. Verantwortlicher</h2>
-			<p>Verantwortlich ist der im <a href="impressum.html">Impressum</a> genannte Betreiber. Kontakt: <a href="mailto:programmierem.sfn@gmail.com">programmierem.sfn@gmail.com</a>.</p>
+			<p>Verantwortlich ist Leon Friedrich, wie im <a href="impressum.html">Impressum</a> angegeben. Kontakt: <a href="mailto:info@codingl.de">info@codingl.de</a>.</p>
 
 			<h2>2. Aufruf der Website</h2>
 			<p>Beim Abruf einer Website verarbeitet der Hostinganbieter technisch erforderliche Verbindungsdaten, etwa IP-Adresse, Zeitpunkt, angeforderte Ressource und Browserinformationen. Diese Daten können in Serverprotokollen gespeichert werden, um den Betrieb und die Sicherheit der Website zu gewährleisten. Anbieter, Rechtsgrundlage und konkrete Löschfristen sind beim Hostinganbieter zu prüfen.</p>
 
 			<h2>3. Registrierung und Anmeldung</h2>
-			<p>Bei der Registrierung werden der gewählte Benutzername und ein Passwort verarbeitet, um ein Konto bereitzustellen und Anmeldungen zu ermöglichen. Das Passwort wird in gehashter Form verarbeitet. Die Anwendung bildet eine E-Mail-Adresse aus dem Benutzernamen; eine E-Mail-Adresse wird im Registrierungsformular nicht abgefragt. Kontodaten werden derzeit im Arbeitsspeicher der Anwendung gehalten und sind nach einem Neustart möglicherweise nicht mehr vorhanden.</p>
+			<p>Bei Registrierung und Anmeldung werden Benutzername und Passwort vom Browser per Anfrage an den Server dieser Anwendung übermittelt. Bei der Registrierung wird der Benutzername gespeichert; das Passwort wird mit bcrypt gehasht und nicht im Klartext gespeichert. Eine E-Mail-Adresse wird nicht abgefragt. Die Anwendung erzeugt intern eine Adresse aus dem Benutzernamen (Benutzername@codingfactoryl.de); diese Adresse wird weder verifiziert noch muss sie ein tatsächlich erreichbares Postfach sein. Konten und Sitzungsdaten liegen derzeit im Arbeitsspeicher des Anwendungsservers und können nach einem Neustart verloren gehen. Der Hostinganbieter kann zusätzlich technische Verbindungsdaten verarbeiten. Die Verarbeitung dient der Bereitstellung und Absicherung des angeforderten Kontos und der Anmeldung.</p>
 
 			<h2>4. Session-Cookie</h2>
 			<p>Für angemeldete Bereiche verwendet die Anwendung ein Session-Cookie, damit eine Anmeldung einer Sitzung zugeordnet werden kann. Das Cookie ist als HttpOnly und SameSite=Lax konfiguriert; ein Secure-Flag ist in der aktuellen Anwendungskonfiguration nicht gesetzt. Sitzungsdaten werden im Arbeitsspeicher der Anwendung gehalten. Das Cookie dient der Bereitstellung der angeforderten Funktion und wird grundsätzlich mit dem Ende der Browsersitzung gelöscht.</p>
 
-			<h2>5. Kontaktaufnahme</h2>
-			<p>Das Kontaktformular öffnet das E-Mail-Programm auf dem eigenen Gerät. Die eingegebenen Angaben werden nicht über ein Formular an diesen Webserver übertragen. Erst beim Versand wird die Nachricht durch den gewählten E-Mail-Dienst verarbeitet.</p>
+			<h2>5. Lokale Server und Netzwerkgeräte</h2>
+			<p>Einige Dashboard- und Statusseiten stellen direkte Verbindungen vom Browser zu lokalen Netzwerkdiensten her. Dazu gehören die in der Systemübersicht konfigurierten Server unter 192.168.2.152:9000 und 192.168.2.219:9000 sowie die lokale API unter 192.168.2.219:9200. Dabei werden Status- und Abfrageanfragen übertragen, etwa zu Erreichbarkeit, Router-/WAN-Status, verbundenen Geräten, Systemgesundheit und Geschwindigkeitstests. Antworten dieser lokalen Dienste werden im Browser angezeigt. Diese Verbindungen laufen direkt zwischen Browser und lokalem Dienst und werden nicht über den öffentlichen Website-Server weitergeleitet; die Betreiber der lokalen Dienste können dabei Verbindungsdaten und Anfragen verarbeiten oder protokollieren.</p>
+			<p>Das Hosting-Dashboard zeigt außerdem Links zu lokalen Diensten wie Uptime Kuma, Nextcloud, Jellyfin und Immich an. Erst wenn ein solcher Link angeklickt wird, versucht der Browser die jeweilige lokale Adresse aufzurufen. Welche Daten der jeweilige Dienst verarbeitet, richtet sich nach dessen Betreiber und Datenschutzhinweisen.</p>
 
-			<h2>6. Wetterdaten</h2>
+			<h2>6. Discord</h2>
+			<p>Auf der Kontakt- und Projektseite befinden sich Links zu einem Discord-Server und zu einem Discord-Profil. Es ist kein Discord-Widget eingebettet; allein beim Anzeigen dieser Website wird daher keine Verbindung zu Discord durch diese Links ausgelöst. Beim Anklicken wird Discord aufgerufen. Discord kann dabei insbesondere IP-Adresse, Geräte-/Browserdaten und – sofern angemeldet – Kontodaten verarbeiten. Für diese Verarbeitung ist Discord nach dem Aufruf eigenständig verantwortlich; es gelten die <a href="https://discord.com/privacy" target="_blank" rel="noopener noreferrer">Datenschutzrichtlinie</a> und die <a href="https://discord.com/terms" target="_blank" rel="noopener noreferrer">Nutzungsbedingungen von Discord</a>.</p>
+			<p>Die Website enthält derzeit keine Minecraft-Integration und übermittelt nicht selbstständig Daten an Minecraft. Bei einer eigenständigen Nutzung von Minecraft- oder Microsoft-Diensten gelten die Datenschutzbestimmungen des jeweiligen Anbieters, insbesondere die <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener noreferrer">Microsoft-Datenschutzerklärung</a>.</p>
+
+			<h2>7. Kontaktaufnahme per E-Mail</h2>
+			<p>Das Kontaktformular öffnet das E-Mail-Programm auf dem eigenen Gerät und erstellt eine Nachricht mit Name, E-Mail-Adresse und Mitteilung. Diese Angaben werden nicht über ein Formular an diesen Webserver übertragen. Erst beim Versand werden sie durch den gewählten E-Mail-Dienst verarbeitet und an <a href="mailto:info@codingl.de">info@codingl.de</a> übermittelt.</p>
+
+			<h2>8. Wetterdaten</h2>
 			<p>Die lokale Dashboard-Seite ruft Wetterdaten bei OpenWeatherMap ab. Beim Aufruf dieser Funktion wird eine Verbindung zu OpenWeatherMap hergestellt; dabei werden technisch erforderliche Verbindungsdaten sowie die in der Anfrage enthaltenen Ortskoordinaten übermittelt. Es gelten ergänzend die Datenschutzinformationen des Anbieters.</p>
 
-			<h2>7. Rechtsgrundlage und Speicherdauer</h2>
-			<p>Die Verarbeitung erfolgt, soweit erforderlich, zur Bereitstellung der angeforderten Funktionen und auf Grundlage berechtigter Interessen an einem sicheren und funktionsfähigen Webangebot. Daten werden nur so lange verarbeitet, wie es für den jeweiligen Zweck erforderlich ist und keine gesetzlichen Aufbewahrungspflichten entgegenstehen. Für konkrete Serverprotokolle gelten die Angaben des Hostinganbieters.</p>
+			<h2>9. Rechtsgrundlage und Speicherdauer</h2>
+			<p>Die Verarbeitung erfolgt, soweit erforderlich, zur Bereitstellung der angeforderten Funktionen und auf Grundlage berechtigter Interessen an einem sicheren und funktionsfähigen Webangebot. Daten werden nur so lange verarbeitet, wie es für den jeweiligen Zweck erforderlich ist und keine gesetzlichen Aufbewahrungspflichten entgegenstehen. Konten und Sitzungen werden derzeit nur im Arbeitsspeicher der Anwendung gehalten. Für Serverprotokolle und die Speicherdauer bei Hosting-, lokalen und externen Diensten gelten die Angaben der jeweiligen Betreiber.</p>
 
-			<h2>8. Rechte betroffener Personen</h2>
-			<p>Betroffene Personen haben im gesetzlichen Umfang Rechte auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch sowie das Recht, sich bei einer Datenschutzaufsichtsbehörde zu beschweren. Anfragen können an die im Impressum genannte Kontaktadresse gerichtet werden.</p>
+			<h2>10. Rechte betroffener Personen</h2>
+			<p>Betroffene Personen haben im gesetzlichen Umfang Rechte auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch sowie das Recht, sich bei einer Datenschutzaufsichtsbehörde zu beschweren. Eine Löschung personenbezogener Daten kann jederzeit per E-Mail an <a href="mailto:info@codingl.de">info@codingl.de</a> beantragt werden. Bitte den betroffenen Benutzernamen angeben, aber niemals das Passwort mitsenden. Daten werden gelöscht, soweit keine gesetzlichen Aufbewahrungspflichten oder sonstigen zulässigen Gründe entgegenstehen. Für Daten, die Discord, Microsoft, OpenWeatherMap oder lokale Dienstbetreiber eigenständig verarbeiten, muss ein Löschantrag an den jeweiligen Anbieter gerichtet werden.</p>
 		</main>
 		<script src="footer.js"></script>
 		<custom-footer></custom-footer>
