@@ -4,122 +4,56 @@
 		<meta charset="UTF-8" />
 		<title>Registrieren – CodingFactoryL</title>
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
 		<style>
-			:root {
-				--bg: #060b14;
-				--panel: #101a2b;
-				--panel-strong: #0b1524;
-				--primary: #48d2ff;
-				--primary-strong: #0ea5ff;
-				--text: #edf6ff;
-				--muted: #9bb5d0;
-				--error: #ff6b81;
-				--success: #42d392;
-			}
-
-			* { box-sizing: border-box; }
-
 			body {
-				margin: 0;
-				min-height: 100vh;
-				display: grid;
-				place-items: center;
-				background: radial-gradient(circle at top, rgba(72, 210, 255, 0.18), transparent 30%), linear-gradient(135deg, var(--bg), #0b1220 55%, #090d16);
-				color: var(--text);
+				background: #0d0d0d;
+				color: white;
 				font-family: Arial, sans-serif;
+				text-align: center;
+				padding-top: 120px;
 			}
 
 			.login-box {
-				background: rgba(16, 26, 43, 0.96);
-				padding: 40px 30px;
-				border-radius: 22px;
-				width: min(92vw, 430px);
-				border: 1px solid rgba(72, 210, 255, 0.25);
-				box-shadow: 0 25px 60px rgba(5, 12, 20, 0.8);
-			}
-
-			h1 {
-				margin-top: 0;
-				margin-bottom: 24px;
-				font-size: clamp(2rem, 4vw, 2.6rem);
-			}
-
-			label {
-				display: block;
-				margin-bottom: 8px;
-				text-align: left;
-				color: var(--muted);
-				font-size: 0.85rem;
-			}
-
-			input, button {
-				width: 100%;
-				box-sizing: border-box;
+				background: #111;
+				padding: 40px;
+				border-radius: 20px;
+				width: 90%;
+				max-width: 400px;
+				margin: auto;
+				box-shadow: 0 0 20px rgba(0, 234, 255, 0.2);
 			}
 
 			input {
-				padding: 14px 16px;
-				margin-bottom: 18px;
-				border-radius: 12px;
-				border: 1px solid rgba(255,255,255,0.08);
-				background: var(--panel-strong);
-				color: var(--text);
+				width: 100%;
+				padding: 14px;
+				margin-bottom: 20px;
+				border-radius: 10px;
+				border: 1px solid #333;
+				background: #0d0d0d;
+				color: white;
 				font-size: 1rem;
 			}
 
 			input:focus {
-				border-color: var(--primary);
+				border-color: #00eaff;
 				outline: none;
-				box-shadow: 0 0 0 2px rgba(72, 210, 255, 0.2);
 			}
 
-			button {
-				padding: 14px 20px;
+			.login-btn {
+				width: 100%;
+				padding: 14px;
+				background: #00eaff;
 				border: none;
-				border-radius: 12px;
-				background: linear-gradient(135deg, var(--primary), var(--primary-strong));
-				font-size: 1.1rem;
-				font-weight: 700;
+				border-radius: 10px;
+				font-size: 1.2rem;
+				font-weight: bold;
 				cursor: pointer;
-				color: #03131c;
-				transition: transform 0.2s ease, box-shadow 0.2s ease;
-				box-shadow: 0 12px 25px rgba(14, 165, 255, 0.25);
-			}
-
-			button:hover {
-				transform: translateY(-1px);
-				box-shadow: 0 16px 30px rgba(14, 165, 255, 0.32);
-			}
-
-			.message {
-				display: none;
-				margin-top: 16px;
-				padding: 10px 12px;
-				border-radius: 8px;
-				font-size: 0.9rem;
-			}
-
-			.message.error {
-				display: block;
-				background: rgba(255, 107, 129, 0.12);
-				color: var(--error);
-				border: 1px solid rgba(255, 107, 129, 0.25);
-			}
-
-			.message.success {
-				display: block;
-				background: rgba(66, 211, 146, 0.12);
-				color: var(--success);
-				border: 1px solid rgba(66, 211, 146, 0.25);
-			}
-
-			p {
-				margin-top: 18px;
-				color: var(--muted);
+				color: #000;
 			}
 
 			a {
-				color: var(--primary);
+				color: #00eaff;
 				text-decoration: none;
 			}
 		</style>
@@ -128,68 +62,56 @@
 	<body>
 		<div class="login-box">
 			<h1>Registrieren</h1>
-			<label for="username">Benutzername</label>
+
 			<input id="username" type="text" placeholder="Benutzername" required />
-			<label for="password">Passwort</label>
 			<input id="password" type="password" placeholder="Passwort" required />
-			<button id="registerBtn" type="button">Account erstellen</button>
-			<div id="message" class="message"></div>
-			<p>Schon einen Account? <a href="/login" id="goLogin">Login</a></p>
+
+			<button class="login-btn" onclick="registerUser()">Account erstellen</button>
+
+			<p style="margin-top: 20px">Schon einen Account? <a href="login.html">Login</a></p>
+
+			<p id="error" style="color: red; margin-top: 10px"></p>
 		</div>
 
 		<script>
-			const form = {
-				username: document.getElementById('username'),
-				password: document.getElementById('password'),
-				message: document.getElementById('message'),
-				button: document.getElementById('registerBtn')
-			};
+    async function registerUser() {
+        const user = document.getElementById("username").value.trim();
+        const pass = document.getElementById("password").value.trim();
+        const errorElement = document.getElementById("error");
 
-			function showMessage(text, type = 'error') {
-				form.message.textContent = text;
-				form.message.className = `message ${type}`;
-			}
+        errorElement.innerText = "";
 
-			async function registerUser() {
-				const username = form.username.value.trim();
-				const password = form.password.value;
+        if (!user || !pass) {
+            errorElement.innerText = "Bitte alle Felder ausfüllen.";
+            return;
+        }
 
-				if (!username || !password) {
-					showMessage('Bitte Benutzername und Passwort eingeben.', 'error');
-					return;
-				}
+        try {
+            const response = await fetch("https://api.codingl.de/api/register", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    username: user,
+                    password: pass
+                })
+            });
 
-				form.button.disabled = true;
-				showMessage('Konto wird erstellt...', 'success');
+            const data = await response.json();
 
-				try {
-					const response = await fetch('/api/register', {
-						method: 'POST',
-						headers: { 'Content-Type': 'application/json' },
-						body: JSON.stringify({ username, password })
-					});
-
-					const result = await response.json();
-
-					if (!response.ok) {
-						throw new Error(result.message || 'Registrierung fehlgeschlagen.');
-					}
-
-					showMessage('Konto erstellt. Du wirst weitergeleitet...', 'success');
-					window.location.href = '/dashboard';
-				} catch (error) {
-					showMessage(error.message, 'error');
-				} finally {
-					form.button.disabled = false;
-				}
-			}
-
-			document.getElementById('registerBtn').addEventListener('click', registerUser);
-			document.getElementById('goLogin').addEventListener('click', (event) => {
-				event.preventDefault();
-				window.location.href = '/login';
-			});
-		</script>
+            if (response.ok) {
+                alert("Account erfolgreich erstellt! Du wirst jetzt zum Login weitergeleitet.");
+                window.location.href = "login.html";
+            } else {
+                errorElement.innerText = data.detail || "Registrierung fehlgeschlagen.";
+            }
+        } catch (error) {
+            console.error("Fehler bei der Registrierung:", error);
+            errorElement.innerText = "Verbindung zum Server fehlgeschlagen.";
+        }
+    }
+</script>
 		<script src="footer.js"></script>
 		<custom-footer></custom-footer>
 	</body>
