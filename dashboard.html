@@ -3,344 +3,350 @@
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-		<title>Dashboard</title>
-
+		<title>Hosting Dashboard</title>
 		<style>
-			/* ===== GLOBAL ===== */
+			:root {
+				--bg: #060d16;
+				--bg-2: #0d1726;
+				--panel: #101c2c;
+				--panel-strong: #0d1725;
+				--primary: #48d2ff;
+				--primary-strong: #19a5ff;
+				--green: #42d392;
+				--orange: #ffb454;
+				--red: #ff6b81;
+				--text: #edf6ff;
+				--muted: #98afc9;
+				--line: rgba(255,255,255,0.08);
+			}
+
+			* { box-sizing: border-box; }
+
 			body {
 				margin: 0;
-				background: #0d0d0d;
-				color: #fff;
+				background: linear-gradient(180deg, var(--bg), var(--bg-2));
+				color: var(--text);
 				font-family: Arial, sans-serif;
-				overflow-x: hidden;
 			}
 
-			/* ===== HEADER ===== */
-			.dash-header {
-				position: fixed;
-				top: 0;
-				left: 0;
-				width: 100%;
-				height: 64px;
-				background: #111;
-				border-bottom: 1px solid #222;
+			.dashboard-shell {
 				display: flex;
-				align-items: center;
-				justify-content: space-between;
-				padding: 0 16px;
-				z-index: 300;
-				box-sizing: border-box;
+				min-height: 100vh;
 			}
 
-			.header-left {
+			.sidebar {
+				width: 260px;
+				background: rgba(9, 17, 29, 0.96);
+				border-right: 1px solid var(--line);
+				padding: 32px 20px;
+			}
+
+			.brand {
+				font-size: 1.6rem;
+				font-weight: 700;
+				margin-bottom: 30px;
+				color: var(--primary);
+			}
+
+			.nav {
+				display: grid;
+				gap: 8px;
+			}
+
+			.nav a {
+				padding: 12px 14px;
+				border-radius: 10px;
+				color: var(--muted);
+				text-decoration: none;
+				transition: 0.2s ease;
+			}
+
+			.nav a.active,
+			.nav a:hover {
+				background: rgba(72, 210, 255, 0.08);
+				color: var(--text);
+			}
+
+			.main {
+				flex: 1;
+				padding: 32px;
+			}
+
+			.topbar {
+				display: flex;
+				justify-content: space-between;
+				align-items: center;
+				gap: 16px;
+				margin-bottom: 24px;
+			}
+
+			.topbar h1 {
+				margin: 0;
+				font-size: clamp(2rem, 3vw, 2.5rem);
+			}
+
+			.user-box {
 				display: flex;
 				align-items: center;
 				gap: 12px;
-			}
-
-			.logo {
-				color: #fff;
-				font-size: 20px;
-				text-decoration: none;
-				font-weight: bold;
-				white-space: nowrap;
-			}
-
-			/* ===== HAMBURGER IM HEADER ===== */
-			.dash-hamburger {
-				width: 26px;
-				height: 18px;
-				display: flex;
-				flex-direction: column;
-				justify-content: space-between;
-				cursor: pointer;
-			}
-
-			.dash-hamburger span {
-				height: 3px;
-				background: #fff;
-				border-radius: 3px;
-				transition: 0.3s;
-			}
-
-			/* ===== LOGIN STATUS ===== */
-			.login-status {
-				display: flex;
-				align-items: center;
-				gap: 10px;
-				color: #ccc;
-				font-size: 14px;
-				white-space: nowrap;
-			}
-
-			.user-role {
-				color: #fff;
-				font-weight: bold;
-			}
-
-			/* ===== LOGOUT BUTTON ===== */
-			.logout-small {
-				background: #b30000;
-				color: #fff;
-				border: 1px solid #660000;
+				background: rgba(16, 28, 44, 0.8);
 				padding: 8px 14px;
-				border-radius: 8px;
-				cursor: pointer;
-				font-size: 14px;
-				font-weight: bold;
-				transition: 0.25s ease;
-			}
-
-			.logout-small:hover {
-				background: #ff0000;
-				transform: scale(1.06);
-				box-shadow: 0 0 10px #ff000055;
-			}
-
-			/* ===== SIDEBAR (unterhalb des Headers) ===== */
-			.dash-sidebar {
-				position: fixed;
-				top: 64px; /* direkt unter Header */
-				left: -240px;
-				width: 240px;
-				height: calc(100vh - 64px);
-				background: #111;
-				padding: 20px 20px;
-				box-sizing: border-box;
-				transition: 0.3s ease;
-				border-right: 1px solid #222;
-				z-index: 250;
-			}
-
-			.dash-sidebar.active {
-				left: 0;
-			}
-
-			.dash-sidebar h2 {
-				margin: 0 0 16px 0;
-				font-size: 20px;
-			}
-
-			.dash-sidebar nav a {
-				display: block;
-				padding: 10px 0;
-				color: #ccc;
-				text-decoration: none;
-				font-size: 16px;
-				transition: 0.2s;
-			}
-
-			.dash-sidebar nav a:hover {
-				color: #fff;
-				padding-left: 8px;
-			}
-
-			/* ===== CONTENT ===== */
-			.dash-content {
-				padding: 80px 24px 24px; /* nur wenig Abstand unter Header */
-				box-sizing: border-box;
-				max-width: 100%;
-			}
-
-			.welcome-box,
-			.status-box,
-			.request-bar-container {
-				background: #1a1a1a;
-				padding: 20px;
+				border: 1px solid var(--line);
 				border-radius: 12px;
-				border: 1px solid #222;
-				margin-bottom: 20px;
 			}
 
-			#dynamic-welcome {
-				font-size: 24px;
-				font-weight: 600;
-				opacity: 0;
-				transition: opacity 0.6s ease;
+			.avatar {
+				width: 34px;
+				height: 34px;
+				border-radius: 50%;
+				background: linear-gradient(135deg, var(--primary), var(--primary-strong));
+				display: grid;
+				place-items: center;
+				font-weight: 700;
+				color: #03131c;
 			}
 
-			.status-online {
-				color: #4caf50;
-				font-weight: bold;
+			.logout-btn {
+				background: rgba(255, 107, 129, 0.12);
+				color: var(--text);
+				border: 1px solid rgba(255, 107, 129, 0.28);
+				padding: 8px 12px;
+				border-radius: 10px;
+				cursor: pointer;
 			}
 
-			.request-bar {
-				height: 10px;
-				background: #333;
-				border-radius: 6px;
-				overflow: hidden;
+			.metrics {
+				display: grid;
+				grid-template-columns: repeat(4, minmax(180px, 1fr));
+				gap: 18px;
+				margin-bottom: 24px;
+			}
+
+			.metric {
+				background: rgba(16, 28, 44, 0.82);
+				border: 1px solid var(--line);
+				border-radius: 16px;
+				padding: 18px;
+			}
+
+			.metric-label {
+				color: var(--muted);
+				font-size: 0.82rem;
+				margin-bottom: 8px;
+			}
+
+			.metric-value {
+				font-size: 2rem;
+				font-weight: 700;
+			}
+
+			.metric-value.green { color: var(--green); }
+			.metric-value.orange { color: var(--orange); }
+			.metric-value.blue { color: var(--primary); }
+			.metric-value.red { color: var(--red); }
+
+			.grid {
+				display: grid;
+				grid-template-columns: 1.6fr 1fr;
+				gap: 18px;
+			}
+
+			.panel {
+				background: rgba(16, 28, 44, 0.82);
+				border: 1px solid var(--line);
+				border-radius: 16px;
+				padding: 18px;
+			}
+
+			.panel h3 {
+				margin: 0 0 16px 0;
+			}
+
+			.hosting-list {
+				display: grid;
+				gap: 14px;
+			}
+
+			.hosting-item {
+				display: flex;
+				justify-content: space-between;
+				align-items: center;
+				padding: 12px 14px;
+				border-radius: 12px;
+				background: rgba(255,255,255,0.02);
+				border: 1px solid rgba(255,255,255,0.04);
+			}
+
+			.hosting-name {
+				font-weight: 700;
+			}
+
+			.status-pill {
+				display: inline-block;
+				padding: 6px 10px;
+				border-radius: 999px;
+				font-size: 0.75rem;
+				font-weight: 700;
+				letter-spacing: 0.04em;
+			}
+
+			.status-pill.online { background: rgba(66, 211, 146, 0.12); color: var(--green); }
+			.status-pill.warning { background: rgba(255, 180, 84, 0.14); color: var(--orange); }
+			.status-pill.offline { background: rgba(255, 107, 129, 0.12); color: var(--red); }
+
+			.progress {
 				margin-top: 8px;
+				height: 10px;
+				background: rgba(255,255,255,0.06);
+				border-radius: 999px;
+				overflow: hidden;
 			}
 
-			.request-bar-fill {
+			.progress > span {
+				display: block;
 				height: 100%;
-				background: #4caf50;
-				width: 40%;
-				transition: width 0.3s;
+				background: linear-gradient(90deg, var(--primary), var(--green));
+				border-radius: inherit;
 			}
 
-			/* ===== RESPONSIVE ===== */
-
-			@media (max-width: 768px) {
-				.dash-header {
-					padding: 0 10px;
-				}
-
-				.logo {
-					font-size: 18px;
-				}
-
-				.login-status {
-					font-size: 12px;
-					gap: 6px;
-				}
-
-				.logout-small {
-					padding: 6px 10px;
-					font-size: 12px;
-				}
-
-				.dash-sidebar {
-					width: 210px;
-				}
-
-				.dash-content {
-					padding: 84px 16px 16px;
-				}
-
-				#dynamic-welcome {
-					font-size: 20px;
-				}
+			@media (max-width: 980px) {
+				.metrics { grid-template-columns: repeat(2, minmax(180px, 1fr)); }
+				.grid { grid-template-columns: 1fr; }
 			}
 
-			@media (max-width: 480px) {
-				.dash-header {
-					height: 60px;
-				}
-
-				.dash-sidebar {
-					top: 60px;
-					height: calc(100vh - 60px);
-					width: 200px;
-				}
-
-				.logo {
-					font-size: 16px;
-				}
-
-				.dash-content {
-					padding: 80px 12px 12px;
-				}
-
-				.welcome-box,
-				.status-box,
-				.request-bar-container {
-					padding: 16px;
-					font-size: 15px;
-				}
-
-				#dynamic-welcome {
-					font-size: 18px;
-				}
+			@media (max-width: 720px) {
+				.dashboard-shell { display: block; }
+				.sidebar { width: 100%; border-right: none; border-bottom: 1px solid var(--line); }
+				.main { padding: 20px 16px 28px; }
+				.topbar { flex-direction: column; align-items: flex-start; }
+				.metrics { grid-template-columns: 1fr; }
 			}
 		</style>
 	</head>
-
 	<body>
-		<!-- HEADER -->
-		<header class="dash-header">
-			<div class="header-left">
-				<div class="dash-hamburger" onclick="toggleDashSidebar()">
-					<span></span>
-					<span></span>
-					<span></span>
-				</div>
-				<a href="index.html" class="logo">CodingFactoryL</a>
-			</div>
+		<div class="dashboard-shell">
+			<aside class="sidebar">
+				<div class="brand">CodingFactoryL</div>
+				<nav class="nav">
+					<a class="active" href="/dashboard">Übersicht</a>
+					<a href="/tools.html">Tools</a>
+					<a href="/ki.html">KI-Features</a>
+					<a href="/settingspage.html">Einstellungen</a>
+				</nav>
+			</aside>
 
-			<div class="login-status">
-				Eingeloggt als <span class="user-role">admin</span>
-				<button class="logout-small" onclick="logout()">Logout</button>
-			</div>
-		</header>
+			<main class="main">
+				<header class="topbar">
+					<h1 id="welcome-title">Dashboard</h1>
+					<div class="user-box">
+						<div class="avatar" id="user-avatar">A</div>
+						<span id="user-label">Admin</span>
+						<button class="logout-btn" id="logoutButton">Logout</button>
+					</div>
+				</header>
 
-		<!-- Sidebar -->
-		<aside class="dash-sidebar">
-			<h2>Menü</h2>
-			<nav>
-				<a href="dashboard.html">Dashboard</a>
-				<a href="tools.html">Tools</a>
-				<a href="ki.html">KI‑Features</a>
-				<a href="/settingspage.html">Einstellungen</a>
-			</nav>
-		</aside>
+				<section class="metrics">
+					<div class="metric">
+						<div class="metric-label">Aktive Hostings</div>
+						<div class="metric-value green">08</div>
+					</div>
+					<div class="metric">
+						<div class="metric-label">CPU-Auslastung</div>
+						<div class="metric-value orange">42%</div>
+					</div>
+					<div class="metric">
+						<div class="metric-label">Speicher</div>
+						<div class="metric-value blue">76%</div>
+					</div>
+					<div class="metric">
+						<div class="metric-label">Fehlermeldungen</div>
+						<div class="metric-value red">02</div>
+					</div>
+				</section>
 
-		<!-- Dashboard Content -->
-		<main class="dash-content">
-			<div class="welcome-box">
-				<span id="dynamic-welcome"></span>
-			</div>
+				<section class="grid">
+					<div class="panel">
+						<h3>Hosting-Übersicht</h3>
+						<div id="service-list" class="hosting-list"></div>
+					</div>
 
-			<div class="status-box">Serverstatus: <span class="status-online">Online</span></div>
-
-			<div class="request-bar-container">
-				API‑Anfragen übrig: 40 / 100
-				<div class="request-bar">
-					<div class="request-bar-fill"></div>
-				</div>
-			</div>
-		</main>
+					<div class="panel">
+						<h3>Ressourcen</h3>
+						<div>
+							<div class="metric-label">Bandbreite</div>
+							<div class="progress"><span style="width: 68%"></span></div>
+						</div>
+						<div style="margin-top: 18px;">
+							<div class="metric-label">Datenbank</div>
+							<div class="progress"><span style="width: 54%"></span></div>
+						</div>
+						<div style="margin-top: 18px;">
+							<div class="metric-label">Backups</div>
+							<div class="progress"><span style="width: 82%"></span></div>
+						</div>
+					</div>
+				</section>
+			</main>
+		</div>
 
 		<script>
-			// === Sidebar Toggle ===
-			function toggleDashSidebar() {
-				document.querySelector(".dash-sidebar").classList.toggle("active");
+			function renderServices(services) {
+				const list = document.getElementById('service-list');
+				list.innerHTML = services.map((service) => {
+					const statusClass = service.status === 'online' ? 'online' : service.status === 'warning' ? 'warning' : 'offline';
+					const statusText = service.status === 'online' ? 'ONLINE' : service.status === 'warning' ? 'WARNUNG' : 'OFFLINE';
+					return `
+						<div class="hosting-item">
+							<div>
+								<div class="hosting-name">${service.name}</div>
+								<div class="muted">${service.description}</div>
+							</div>
+							<div>
+								<a href="${service.url}" target="_blank" rel="noreferrer" style="color: var(--primary); margin-right: 12px; text-decoration: none;">Öffnen</a>
+								<span class="status-pill ${statusClass}">${statusText}</span>
+							</div>
+						</div>
+					`;
+				}).join('');
 			}
 
-			// === LOGIN CHECK ===
-			const loggedInUser = localStorage.getItem("loggedInUser");
-
-			// Wenn kein User eingeloggt → zurück zum Login
-			if (!loggedInUser) {
-				window.location.href = "login.html";
+			async function fetchSession() {
+				const response = await fetch('/api/session');
+				if (!response.ok) {
+					window.location.href = '/login';
+					return null;
+				}
+				return response.json();
 			}
 
-			// Benutzername im Header einsetzen
-			document.querySelector(".user-role").textContent = loggedInUser;
-
-			// === LOGOUT ===
-			function logout() {
-				localStorage.removeItem("loggedInUser");
-				window.location.href = "index.html";
+			async function fetchServices() {
+				const response = await fetch('/api/services');
+				if (!response.ok) {
+					return [];
+				}
+				const data = await response.json();
+				return data.services || [];
 			}
 
-			// === Dynamische Willkommensnachrichten ===
-			const welcomeMessages = [
-				`Willkommen zurück, ${loggedInUser}`,
-				`Schön dich wieder zu sehen, ${loggedInUser}`,
-				`${loggedInUser}, bereit für neue Projekte?`,
-				`Was möchtest du heute machen, ${loggedInUser}?`,
-				`Lass uns etwas Großartiges bauen, ${loggedInUser}`,
-			];
+			async function initDashboard() {
+				const data = await fetchSession();
+				if (!data) return;
 
-			let welcomeIndex = 0;
-			const welcomeElement = document.getElementById("dynamic-welcome");
+				const username = data.user.username || 'Admin';
+				document.getElementById('user-label').textContent = username;
+				document.getElementById('welcome-title').textContent = `Hallo, ${username}`;
+				document.getElementById('user-avatar').textContent = username.charAt(0).toUpperCase();
 
-			function updateWelcome() {
-				welcomeElement.style.opacity = 0;
-
-				setTimeout(() => {
-					welcomeElement.textContent = welcomeMessages[welcomeIndex];
-					welcomeElement.style.opacity = 1;
-					welcomeIndex = (welcomeIndex + 1) % welcomeMessages.length;
-				}, 600);
+				const services = await fetchServices();
+				renderServices(services);
 			}
 
-			updateWelcome();
-			setInterval(updateWelcome, 4000);
+			document.getElementById('logoutButton').addEventListener('click', async () => {
+				await fetch('/api/logout', { method: 'POST' });
+				window.location.href = '/login';
+			});
+
+			initDashboard();
 		</script>
-
-		<script src="footer.js"></script>
-		<custom-footer></custom-footer>
 	</body>
 </html>

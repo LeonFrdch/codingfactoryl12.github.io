@@ -1,0 +1,114 @@
+version: '3.9'
+
+services:
+  app:
+    build: .
+    container_name: codingfactoryl-app
+    restart: unless-stopped
+    ports:
+      - "${APP_PORT:-3000}:3000"
+    environment:
+      PORT: 3000
+      SESSION_SECRET: ${SESSION_SECRET:-change-me}
+    depends_on:
+      - uptime-kuma
+      - nextcloud
+      - jellyfin
+      - immich
+
+  uptime-kuma:
+    image: louislam/uptime-kuma:1
+    container_name: uptime-kuma
+    restart: unless-stopped
+    ports:
+      - "${UPTIME_KUMA_PORT:-3001}:3001"
+    volumes:
+      - ./data/uptime-kuma:/app/data
+
+  mariadb:
+    image: mariadb:11
+    container_name: nextcloud-db
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-nextcloud}
+      MYSQL_USER: ${MYSQL_USER:-nextcloud}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-change-me}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-change-me-root}
+    volumes:
+      - ./data/mariadb:/var/lib/mysql
+
+  nextcloud:
+    image: nextcloud:latest
+    container_name: nextcloud
+    restart: unless-stopped
+    ports:
+      - "${NEXTCLOUD_PORT:-8080}:80"
+    environment:
+      MYSQL_HOST: mariadb
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-nextcloud}
+      MYSQL_USER: ${MYSQL_USER:-nextcloud}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-change-me}
+      NEXTCLOUD_ADMIN_USER: ${NEXTCLOUD_ADMIN_USER:-admin}
+      NEXTCLOUD_ADMIN_PASSWORD: ${NEXTCLOUD_ADMIN_PASSWORD:-change-me}
+      NEXTCLOUD_TRUSTED_DOMAINS: ${NEXTCLOUD_TRUSTED_DOMAINS:-localhost}
+    depends_on:
+      - mariadb
+    volumes:
+      - ./data/nextcloud:/var/www/html
+
+  jellyfin:
+    image: lscr.io/linuxserver/jellyfin:latest
+    container_name: jellyfin
+    restart: unless-stopped
+    ports:
+      - "${JELLYFIN_PORT:-8096}:8096"
+    environment:
+      PUID: 1000
+      PGID: 1000
+      TZ: Europe/Berlin
+    volumes:
+      - ./data/jellyfin/config:/config
+      - ./data/jellyfin/cache:/cache
+      - ./data/jellyfin/media:/media
+
+  immich-postgres:
+    image: tensorchord/pgvecto-rs:pg14-v0.2.0
+    container_name: immich-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_PASSWORD: ${IMMICH_DB_PASSWORD:-change-me}
+      POSTGRES_USER: ${IMMICH_DB_USERNAME:-immich}
+      POSTGRES_DB: ${IMMICH_DB_DATABASE:-immich}
+      PGDATA: /var/lib/postgresql/data
+    volumes:
+      - ./data/immich/postgres:/var/lib/postgresql/data
+
+  immich-redis:
+    image: redis:7
+    container_name: immich-redis
+    restart: unless-stopped
+
+  immich:
+    image: ghcr.io/immich-app/immich-server:release
+    container_name: immich
+    restart: unless-stopped
+    ports:
+      - "${IMMICH_PORT:-2283}:2283"
+    environment:
+      DB_HOSTNAME: immich-postgres
+      DB_PASSWORD: ${IMMICH_DB_PASSWORD:-change-me}
+      DB_USERNAME: ${IMMICH_DB_USERNAME:-immich}
+      DB_DATABASE_NAME: ${IMMICH_DB_DATABASE:-immich}
+      REDIS_HOSTNAME: immich-redis
+      UPLOAD_LOCATION: /data/upload
+    depends_on:
+      - immich-postgres
+      - immich-redis
+    volumes:
+      - ./data/immich/upload:/data/upload
+      - ./data/immich/thumbs:/data/thumbs
+      - ./data/immich/encoded-video:/data/encoded-video
+
+volumes:
+  data:
+    driver: local
