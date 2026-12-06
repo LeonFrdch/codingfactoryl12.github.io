@@ -1,257 +1,317 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="de">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CodingLauncher – Projektübersicht</title>
-  <style>
-    :root {
-      --bg: #0f172a;
-      --surface: #1e293b;
-      --surface-2: #273549;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --accent: #38bdf8;
-      --accent-soft: rgba(56, 189, 248, 0.14);
-      --ok: #22c55e;
-      --warn: #f59e0b;
-      --border: #334155;
-    }
+	<head>
+		<meta charset="UTF-8" />
+		<title>RustMC Launcher – CodingFactoryL</title>
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<link rel="icon" type="image/png" href="assets/icon.jpg" />
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+		<style>
+			body {
+				margin: 0;
+				font-family: Arial, sans-serif;
+				background: #0d0d0d;
+				color: white;
+				scroll-behavior: smooth;
+			}
 
-    body {
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-      padding: 2rem 1rem 4rem;
-    }
+			/* HEADER (identisch zur index.html) */
+			header {
+				display: flex;
+				justify-content: space-between;
+				align-items: center;
+				padding: 20px 40px;
+				background: #000;
+				position: sticky;
+				top: 0;
+				z-index: 1000;
+			}
 
-    .container {
-      max-width: 920px;
-      margin: 0 auto;
-    }
+			.header-left .logo {
+				color: white;
+				font-size: 1.4rem;
+				font-weight: bold;
+				text-decoration: none;
+			}
 
-    header {
-      background: linear-gradient(135deg, var(--surface), var(--surface-2));
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 2rem;
-      margin-bottom: 1.75rem;
-    }
+			.header-right a {
+				color: white;
+				margin: 0 15px;
+				text-decoration: none;
+				font-size: 1.1rem;
+			}
 
-    .badge {
-      display: inline-block;
-      background: var(--accent-soft);
-      color: var(--accent);
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      font-size: 0.8rem;
-      font-weight: 600;
-      padding: 0.25rem 0.7rem;
-      border-radius: 999px;
-      margin-bottom: 0.9rem;
-    }
+			.header-right a:hover {
+				color: #00eaff;
+			}
 
-    h1 {
-      font-size: clamp(1.75rem, 4vw, 2.4rem);
-      margin-bottom: 0.6rem;
-    }
+			.login-btn {
+				padding: 8px 18px;
+				background: #00eaff;
+				border: none;
+				border-radius: 8px;
+				cursor: pointer;
+				font-weight: bold;
+				color: #000;
+				transition: 0.2s;
+			}
 
-    .lead {
-      color: var(--muted);
-      font-size: 1.05rem;
-      max-width: 70ch;
-    }
+			.login-btn:hover {
+				transform: scale(1.05);
+				box-shadow: 0 0 10px #00eaff;
+			}
 
-    section {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 1.5rem 1.75rem;
-      margin-bottom: 1.25rem;
-    }
+			.container {
+				max-width: 1050px;
+				margin: 50px auto;
+				padding: 0 20px;
+			}
 
-    h2 {
-      font-size: 1.25rem;
-      margin-bottom: 0.85rem;
-      color: var(--accent);
-    }
+			.back-link {
+				display: inline-block;
+				color: #00eaff;
+				text-decoration: none;
+				margin-bottom: 20px;
+				font-weight: bold;
+			}
 
-    p + p {
-      margin-top: 0.75rem;
-    }
+			.hero-box {
+				background: linear-gradient(180deg, #141414 0%, #101010 100%);
+				border: 1px solid #222;
+				border-radius: 16px;
+				padding: 35px;
+				margin-bottom: 35px;
+			}
 
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 1rem;
-      margin-top: 0.5rem;
-    }
+			.badge {
+				display: inline-block;
+				background: rgba(0, 234, 255, 0.12);
+				color: #00eaff;
+				border: 1px solid rgba(0, 234, 255, 0.35);
+				padding: 5px 12px;
+				border-radius: 999px;
+				font-size: 0.85rem;
+				font-weight: bold;
+				margin-bottom: 12px;
+			}
 
-    .card {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 1rem;
-    }
+			h1 {
+				margin: 0 0 12px 0;
+				font-size: 2.6rem;
+			}
 
-    .card-title {
-      font-size: 0.85rem;
-      color: var(--muted);
-      margin-bottom: 0.3rem;
-    }
+			.lead {
+				color: #bdbdbd;
+				font-size: 1.1rem;
+				line-height: 1.6;
+				max-width: 75ch;
+			}
 
-    .card-value {
-      font-weight: 600;
-      font-size: 0.98rem;
-      word-break: break-word;
-    }
+			.section-box {
+				background: #121212;
+				border: 1px solid #222;
+				border-radius: 16px;
+				padding: 28px;
+				margin-bottom: 30px;
+			}
 
-    code {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      background: rgba(15, 23, 42, 0.85);
-      border: 1px solid var(--border);
-      padding: 0.12rem 0.4rem;
-      border-radius: 6px;
-      font-size: 0.88em;
-      color: #e2e8f0;
-    }
+			.section-box h2 {
+				margin-top: 0;
+				color: #00eaff;
+				font-size: 1.5rem;
+			}
 
-    ul {
-      padding-left: 1.25rem;
-      margin-top: 0.4rem;
-    }
+			/* GALERIE FÜR DEINE SCREENSHOTS */
+			.gallery {
+				display: grid;
+				grid-template-columns: 1fr;
+				gap: 28px;
+				margin-top: 20px;
+			}
 
-    li {
-      margin-bottom: 0.5rem;
-    }
+			.shot-card {
+				background: #0b0b0b;
+				border: 1px solid #242424;
+				border-radius: 14px;
+				overflow: hidden;
+				transition: 0.25s ease;
+			}
 
-    .status-list {
-      list-style: none;
-      padding-left: 0;
-    }
+			.shot-card:hover {
+				border-color: #00eaff;
+				box-shadow: 0 0 22px rgba(0, 234, 255, 0.2);
+			}
 
-    .status-list li {
-      display: flex;
-      align-items: flex-start;
-      gap: 0.6rem;
-    }
+			.shot-card img {
+				width: 100%;
+				display: block;
+			}
 
-    .dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      margin-top: 0.45rem;
-      flex-shrink: 0;
-    }
+			.shot-caption {
+				padding: 16px 20px;
+			}
 
-    .dot-ok {
-      background: var(--ok);
-    }
+			.shot-caption h3 {
+				margin: 0 0 6px 0;
+				color: #ffffff;
+				font-size: 1.15rem;
+			}
 
-    .dot-wait {
-      background: var(--warn);
-    }
+			.shot-caption p {
+				margin: 0;
+				color: #a8a8a8;
+				font-size: 0.96rem;
+				line-height: 1.5;
+			}
 
-    footer {
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.88rem;
-      margin-top: 2rem;
-    }
-  </style>
-</head>
-<body>
-  <div class="container">
-    <header>
-      <span class="badge">Projekt-Unterseite · Minecraft Java Edition</span>
-      <h1>CodingLauncher</h1>
-      <p class="lead">
-        Eigener Desktop-Launcher für Minecraft Java Edition mit Fokus auf sauberer Authentifizierung über
-        Microsoft/Xbox, modularer Architektur und voller Kontrolle über Versionen, Mods und Startparameter.
-      </p>
-    </header>
+			/* FEATURE GRID */
+			.features {
+				display: grid;
+				grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+				gap: 16px;
+				margin-top: 15px;
+			}
 
-    <section>
-      <h2>Projektidee &amp; Ziel</h2>
-      <p>
-        Der <strong>CodingLauncher</strong> entsteht als eigener, schlanker Launcher für Minecraft Java Edition.
-        Statt auf überladene Standardlösungen angewiesen zu sein, soll das Projekt eine eigene Benutzeroberfläche,
-        nachvollziehbare Profil- und Versionsverwaltung sowie einen sauberen Startablauf bieten.
-      </p>
-      <p>
-        Für die Anmeldung nutzt der Launcher offizielle Microsoft-Konten (persönliche Konten) und tauscht
-        die Tokens über Xbox Live gegen ein Minecraft-Access-Token aus, um Spielbesitz und Spielerprofil abzufragen.
-      </p>
-    </section>
+			.feature-item {
+				background: #0b0b0b;
+				border: 1px solid #222;
+				border-radius: 12px;
+				padding: 16px;
+			}
 
-    <section>
-      <h2>Technische Eckdaten</h2>
-      <div class="grid">
-        <div class="card">
-          <div class="card-title">Plattform &amp; Stack</div>
-          <div class="card-value">Node.js / Electron (Desktop-App)</div>
-        </div>
-        <div class="card">
-          <div class="card-title">Auth-Modell</div>
-          <div class="card-value">Public Client (ohne Client Secret)</div>
-        </div>
-        <div class="card">
-          <div class="card-title">Kontotyp</div>
-          <div class="card-value">Persönliche Microsoft-Konten</div>
-        </div>
-        <div class="card">
-          <div class="card-title">App-Registrierung</div>
-          <div class="card-value">Microsoft Entra ID (Default Directory)</div>
-        </div>
-      </div>
-    </section>
+			.feature-item strong {
+				display: block;
+				color: #00eaff;
+				margin-bottom: 6px;
+			}
 
-    <section>
-      <h2>Aktueller Entwicklungsstand</h2>
-      <ul class="status-list">
-        <li>
-          <span class="dot dot-ok"></span>
-          <div>
-            <strong>Entra-ID-App angelegt:</strong> Der <code>CodingLauncher</code> ist als öffentlicher Client
-            für persönliche Konten registriert und für öffentliche Clientflows freigeschaltet.
-          </div>
-        </li>
-        <li>
-          <span class="dot dot-ok"></span>
-          <div>
-            <strong>Microsoft- &amp; Xbox-Login läuft:</strong> Die Authentifizierung bis einschließlich Xbox-/XSTS-Token
-            funktioniert bereits.
-          </div>
-        </li>
-        <li>
-          <span class="dot dot-wait"></span>
-          <div>
-            <strong>Minecraft-API-Freischaltung offen:</strong> Der Antrag zur Freischaltung der AppID für
-            <code>api.minecraftservices.com</code> läuft; bis zur Freischaltung antwortet
-            <code>login_with_xbox</code> mit <code>403 Forbidden</code>.
-          </div>
-        </li>
-      </ul>
-    </section>
+			.status-pill {
+				display: inline-block;
+				padding: 4px 10px;
+				border-radius: 6px;
+				font-size: 0.85rem;
+				font-weight: bold;
+				margin-right: 8px;
+			}
 
-    <section>
-      <h2>Geplante Module &amp; nächste Schritte</h2>
-      <ul>
-        <li><strong>Profil- &amp; Instanzverwaltung:</strong> Separate Spielordner, Java-Pfade und JVM-Argumente pro Profil.</li>
-        <li><strong>Mod- &amp; Versions-Handling:</strong> Download und Prüfung von Spiel- und Mod-Dateien sowie sauberer Startprozess.</li>
-        <li><strong>Auth-Anbindung vervollständigen:</strong> Sobald die AppID freigeschaltet ist, Profil- und Entitlement-Abfragen aktiv nutzen.</li>
-      </ul>
-    </section>
+			.status-ok {
+				background: rgba(34, 197, 94, 0.18);
+				color: #4ade80;
+			}
 
-    <footer>
-      CodingLauncher · Eigene Projektseite
-    </footer>
-  </div>
-</body>
+			.status-wait {
+				background: rgba(245, 158, 11, 0.18);
+				color: #fbbf24;
+			}
+
+			@media (max-width: 600px) {
+				header {
+					flex-direction: column;
+					gap: 10px;
+					padding: 15px;
+				}
+				h1 {
+					font-size: 2rem;
+				}
+			}
+		</style>
+	</head>
+
+	<body>
+		<header>
+			<div class="header-left">
+				<a href="index.html" class="logo">CodingFactoryL</a>
+			</div>
+
+			<div class="header-right">
+				<a href="projects.html">Projekte</a>
+				<a href="kontakt.html">Kontakt</a>
+				<button class="login-btn" onclick="window.location.href = 'login.html'">Login</button>
+			</div>
+		</header>
+
+		<div class="container">
+			<a href="index.html" class="back-link">← Zurück zur Startseite</a>
+
+			<div class="hero-box">
+				<span class="badge">Eigenes Softwareprojekt · Minecraft Java Edition</span>
+				<h1>RustMC Launcher</h1>
+				<p class="lead">
+					Ein eigener, schlanker Desktop-Launcher für Minecraft Java Edition – gebaut für schnelle Instanzverwaltung,
+					direkte Modrinth-Integration, Skin- &amp; Log-Ansicht sowie eine saubere Account-Verwaltung für
+					Microsoft- und Offline-Profile.
+				</p>
+			</div>
+
+			<!-- SCREENSHOTS AUS DEM LAUNCHER -->
+			<div class="section-box">
+				<h2>Einblicke in den Launcher</h2>
+				<div class="gallery">
+					<div class="shot-card">
+						<img src="assets/launcher-instanzen.png" alt="RustMC Launcher – Instanzen verwalten" />
+						<div class="shot-caption">
+							<h3>1. Instanzen verwalten &amp; starten</h3>
+							<p>
+								Eigene Spielprofile mit Minecraft-Version und Modloader (z. B. Fabric) übersichtlich anlegen,
+								mit einem Klick starten oder wieder entfernen.
+							</p>
+						</div>
+					</div>
+
+					<div class="shot-card">
+						<img src="assets/launcher-mods.png" alt="RustMC Launcher – Modrinth Mod-Browser" />
+						<div class="shot-caption">
+							<h3>2. Direkte Modrinth-Integration</h3>
+							<p>
+								Mods wie <em>Distant Horizons</em>, <em>VeinMiner Hotkey</em> oder <em>Chat Heads</em> direkt im
+								Launcher suchen, Downloadzahlen prüfen und mit einem Klick in die gewählte Instanz installieren.
+							</p>
+						</div>
+					</div>
+
+					<div class="shot-card">
+						<img src="assets/launcher-accounts.png" alt="RustMC Launcher – Account-Verwaltung" />
+						<div class="shot-caption">
+							<h3>3. Microsoft- &amp; Offline-Accounts</h3>
+							<p>
+								Flexible Kontoverwaltung mit direktem Microsoft-Login („Mit Microsoft anmelden“) sowie
+								lokalen Offline-Profilen zum schnellen Testen.
+							</p>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<!-- FEATURES -->
+			<div class="section-box">
+				<h2>Aktueller Funktionsumfang &amp; Status</h2>
+				<div class="features">
+					<div class="feature-item">
+						<strong>Instanzen &amp; Fabric</strong>
+						Mehrere Minecraft-Profile getrennt voneinander verwalten und starten.
+					</div>
+					<div class="feature-item">
+						<strong>Mod-Browser</strong>
+						Integrierte Suche über Modrinth inkl. Direktinstallation ohne Neustart des Launchers.
+					</div>
+					<div class="feature-item">
+						<strong>Skins, Logs &amp; Settings</strong>
+						Eigene Tabs für Skin-Verwaltung, Live-Logs und Launcher-Einstellungen.
+					</div>
+					<div class="feature-item">
+						<strong>Microsoft-Auth</strong>
+						Registrierte Entra-ID-App; Xbox-Token-Flow läuft, Mojang-API-Whitelist aktuell beantragt.
+					</div>
+				</div>
+
+				<div style="margin-top: 22px; line-height: 1.9">
+					<div><span class="status-pill status-ok">Aktiv</span> Instanzen, Mod-Installer, Offline-Profile &amp; UI</div>
+					<div><span class="status-pill status-wait">In Prüfung</span> Freischaltung der Client-ID für <code>api.minecraftservices.com</code></div>
+				</div>
+			</div>
+		</div>
+
+		<script src="footer.js"></script>
+		<custom-footer></custom-footer>
+	</body>
 </html>
